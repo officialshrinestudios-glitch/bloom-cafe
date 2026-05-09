@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f2eb;
+      color: #2f2a25;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      z-index: 1000;
+      transition: 0.3s ease;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar.scrolled {
+      background: rgba(245, 240, 232, 0.95);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 100px;
+      background: linear-gradient(to bottom, #f8f3eb, #f3ede4);
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      line-height: 0.95;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 550px;
+      color: #5d564f;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #2f2a25;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1f1b17;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #2f2a25;
+      color: #2f2a25;
+    }
+
+    .btn-secondary:hover {
+      background: #2f2a25;
+      color: white;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      height: 80vh;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -25px;
+      left: -30px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 22px;
+      border-radius: 20px;
+      width: 240px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .floating-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .floating-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #5d564f;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #6a645d;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      height: 550px;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .about-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      line-height: 1.9;
+      color: #5f5850;
+      margin-bottom: 18px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: rgba(255,255,255,0.7);
+      border-radius: 24px;
+      padding: 35px 28px;
+      transition: 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .menu-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .menu-card p {
+      color: #6b645d;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery img {
+      height: 320px;
+      border-radius: 24px;
+      transition: 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .testimonial {
+      background: #2f2a25;
+      color: white;
+      border-radius: 40px;
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    .testimonial h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      margin-bottom: 25px;
+    }
+
+    .testimonial p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      max-width: 850px;
+      margin: auto;
+      color: #e9e0d5;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      align-items: center;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 45px;
+      border-radius: 30px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+    }
+
+    .contact-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+    }
+
+    .contact-item {
+      margin-bottom: 18px;
+      color: #5e5851;
+      line-height: 1.7;
+    }
+
+    .contact img {
+      height: 500px;
+      border-radius: 30px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      color: #6c665f;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 992px) {
+      .hero,
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        height: auto;
+        padding-top: 140px;
+      }
+
+      .hero-text h1 {
+        font-size: 4rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image img,
+      .about img,
+      .contact img {
+        height: auto;
+      }
+
+      .floating-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .section-title h2,
+      .about-content h3,
+      .testimonial h2,
+      .contact-card h3 {
+        font-size: 2.4rem;
+      }
+
+      section {
+        padding: 80px 6%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo">Bloom Café</div>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text fade-up">
+      <h1>Where coffee meets calm.</h1>
+      <p>
+        A cozy floral café designed for slow mornings, warm conversations, and beautiful coffee moments.
+        Crafted with earthy interiors, fresh pastries, and an atmosphere people never want to leave.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Reserve a Table</button>
+        <button class="btn btn-secondary">Explore Menu</button>
+      </div>
+    </div>
+
+    <div class="hero-image fade-up">
+      <img src="your-image-1.jpg" alt="Cafe interior">
+
+      <div class="floating-card">
+        <h3>Freshly Brewed Everyday</h3>
+        <p>
+          Specialty coffee, artisan desserts, and a peaceful aesthetic experience inspired by nature.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title fade-up">
+      <h2>Our Story</h2>
+      <p>
+        Bloom Café was created as a quiet escape in the middle of the city — a place where people can pause,
+        connect, and enjoy thoughtfully crafted drinks in a naturally inspired environment.
+      </p>
+    </div>
+
+    <div class="about">
+      <img class="fade-up" src="your-image-2.jpg" alt="Cafe exterior">
+
+      <div class="about-content fade-up">
+        <h3>Designed to feel like home.</h3>
+
+        <p>
+          From hanging greenery to warm wooden textures, every detail is intentionally designed to create a calm and welcoming atmosphere.
+        </p>
+
+        <p>
+          We believe cafés should feel personal — a place for ideas, conversations, reading, or simply enjoying a quiet coffee break.
+        </p>
+
+        <button class="btn btn-primary">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title fade-up">
+      <h2>Signature Menu</h2>
+      <p>
+        Carefully crafted drinks and handmade pastries using premium ingredients and seasonal flavors.
+      </p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <h3>Rose Latte</h3>
+        <p>
+          Creamy espresso infused with delicate rose syrup and silky steamed milk.
+        </p>
+        <div class="price">$6.50</div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <h3>Honey Croissant</h3>
+        <p>
+          Freshly baked buttery croissant glazed lightly with organic honey.
+        </p>
+        <div class="price">$4.90</div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <h3>Matcha Bloom</h3>
+        <p>
+          Premium ceremonial matcha paired with floral cream and vanilla.
+        </p>
+        <div class="price">$7.20</div>
+      </div>
+
+      <div class="menu-card fade-up">
+        <h3>Berry Cheesecake</h3>
+        <p>
+          Smooth cheesecake layered with seasonal berries and soft cream.
+        </p>
+        <div class="price">$8.10</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title fade-up">
+      <h2>Gallery</h2>
+      <p>
+        Moments, interiors, and details that make Bloom Café unforgettable.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <img class="fade-up" src="your-image-1.jpg" alt="Gallery image">
+      <img class="fade-up" src="your-image-2.jpg" alt="Gallery image">
+      <img class="fade-up" src="your-image-1.jpg" alt="Gallery image">
+    </div>
+  </section>
+
+  <section>
+    <div class="testimonial fade-up">
+      <h2>“The kind of café you discover once and never stop returning to.”</h2>
+      <p>
+        Bloom Café combines elegant aesthetics with comforting flavors, creating a space that feels cinematic, calm, and deeply personal.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="contact-card fade-up">
+        <h3>Visit Us</h3>
+
+        <div class="contact-item">
+          <strong>Location</strong><br>
+          21 Rosewood Street, Downtown
+        </div>
+
+        <div class="contact-item">
+          <strong>Opening Hours</strong><br>
+          Monday – Sunday<br>
+          8:00 AM – 10:00 PM
+        </div>
+
+        <div class="contact-item">
+          <strong>Contact</strong><br>
+          hello@bloomcafe.com<br>
+          +1 (000) 123-4567
+        </div>
+
+        <button class="btn btn-primary">Book a Visit</button>
+      </div>
+
+      <img class="fade-up" src="your-image-2.jpg" alt="Cafe">
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 Bloom Café — Crafted with warmth.</div>
+    <div>Instagram · Pinterest · Behance</div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
